@@ -14,6 +14,10 @@ jest.mock('@pega/react-sdk-components/lib/bridge/helpers/sdk_component_map', () 
     )
 }));
 
+jest.mock('@pega/react-sdk-components/lib/components/field/SelectableCard/utils', () => ({
+  resolveReferenceFields: () => [{ id: 'brand-detail', name: 'Brand', value: 'Contoso' }]
+}));
+
 jest.mock('@pega/react-sdk-components/lib/components/helpers/event-utils', () => ({
   __esModule: true,
   default: jest.fn()
@@ -57,7 +61,7 @@ const mockGetPConnect = () =>
     }),
     getConfigProps: () => ({}),
     getDataObject: () => ({}),
-    getStateProps: () => ({ value: 'reason' }),
+    getStateProps: () => ({ value: 'reason', primaryField: 'label' }),
     getCaseInfo: () => ({ getClassName: () => 'Data-Work' }),
     getRawMetadata: () => ({ config: { value: '.Reason' } }),
     getLocalizedValue: (value: string) => value,
@@ -148,5 +152,27 @@ describe('RadioButtons override', () => {
 
     rerender(<RadioButtons {...defaultProps} displayMode='STACKED_LARGE_VAL' />);
     expect(screen.getByTestId('field-value-list')).toHaveAttribute('data-variant', 'stacked');
+  });
+
+  it('renders card options with Ant Design radios and preserves selection events', () => {
+    render(
+      <RadioButtons
+        {...defaultProps}
+        variant='card'
+        datasource={{
+          source: [
+            { reason: 'option-a', label: 'Option A' },
+            { reason: 'option-b', label: 'Option B' }
+          ]
+        }}
+      />
+    );
+
+    expect(screen.getAllByText('Contoso')).toHaveLength(2);
+    expect(screen.getByRole('radio', { name: /Option A/ })).toBeChecked();
+    fireEvent.click(screen.getByRole('radio', { name: /Option B/ }));
+
+    expect(handleEvent).toHaveBeenCalledWith(expect.anything(), 'changeNblur', 'reason', 'option-b');
+    expect(screen.getByRole('radio', { name: /Option B/ })).toBeChecked();
   });
 });

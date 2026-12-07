@@ -14,7 +14,7 @@ const mockGetPConnect = () => ({
     ]
   }),
   getDataObject: () => ({}),
-  getStateProps: () => ({ value: 'reason' }),
+  getStateProps: () => ({ value: 'reason', primaryField: 'label' }),
   getCaseInfo: () => ({ getClassName: () => 'Data-Work' }),
   getRawMetadata: () => ({ config: { value: '.Reason' } }),
   getLocalizedValue: (value: string) => value,
@@ -72,4 +72,16 @@ export const WithHint: Story = {
 
 export const WithValidationError: Story = {
   args: { validatemessage: 'Choose a reason.' }
+};
+
+export const CardVariant: Story = {
+  args: {
+    variant: 'card',
+    datasource: {
+      source: [
+        { reason: 'option-a', label: 'Option A' },
+        { reason: 'option-b', label: 'Option B' }
+      ]
+    }
+  }
 };

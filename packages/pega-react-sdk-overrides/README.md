@@ -8,6 +8,7 @@ Reusable component overrides for the Pega Constellation React SDK. The initial s
 | ---------------- | ---------------- | --------------------------------------------------------- |
 | `TextInput`      | field            | [src/override-sdk/field](./src/override-sdk/field)         |
 | `RadioButtons`   | field            | [src/override-sdk/field](./src/override-sdk/field)         |
+| `ActionButtons` | infra            | [src/override-sdk/infra](./src/override-sdk/infra)         |
 | `FieldValueList` | designSystemExtension | [src/override-sdk/designSystemExtension](./src/override-sdk/designSystemExtension) |
 
 ## Consuming the package
@@ -31,7 +32,7 @@ Reusable component overrides for the Pega Constellation React SDK. The initial s
    export default localSdkComponentMap;
    ```
 
-   The package exports React components directly because `getSdkComponentMap` treats local map values as components. Importing the map also registers its overrides in the SDK `LazyMap`, which PConnect checks before the local fallback. Do not wrap these values in DX Component Builder `{ modules, scripts }` descriptors.
+   The package exports React components directly because `getSdkComponentMap` treats local map values as components. PConnect resolves them from the initialized local component map. Do not wrap these values in DX Component Builder `{ modules, scripts }` descriptors.
 
 3. Load the Ant Design reset once in the app entry: `import 'antd/dist/reset.css';`
 

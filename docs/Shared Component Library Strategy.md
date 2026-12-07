@@ -60,7 +60,7 @@ const localSdkComponentMap = {
 
 For the current Ant Design overrides, consumers install `antd`, import `antd/dist/reset.css`, let the webpack CSS rule include `antd/dist` and the package's `lib`, and keep `ts-loader` off the compiled `lib`. Unmapped components fall back to the default Pega SDK implementation.
 
-The exported map values must be React components. `getSdkComponentMap(localSdkComponentMap)` passes local entries directly to `connect`; DX Component Builder `{ modules, scripts }` descriptors are not valid values in this consumer map. Importing the package map also registers overrides in the SDK's `LazyMap`, which PConnect checks before the local fallback.
+The exported map values must be React components. `getSdkComponentMap(localSdkComponentMap)` passes local entries directly to `connect`; DX Component Builder `{ modules, scripts }` descriptors are not valid values in this consumer map. PConnect resolves overrides from the initialized local component map.
 
 ### Dependencies
 
