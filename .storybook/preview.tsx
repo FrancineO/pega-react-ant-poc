@@ -1,4 +1,5 @@
 import { Preview } from '@storybook/react';
+import 'antd/dist/reset.css';
 import { Configuration, PopoverManager, Toaster, ModalManager, WorkTheme } from '@pega/cosmos-react-core';
 import { ThemeProvider, StyledEngineProvider } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
@@ -28,7 +29,7 @@ const decorators = [
     return isConstellation ? (
       <Configuration>
         <PopoverManager>
-          <Toaster dismissAfter={5000}>
+          <Toaster>
             <ModalManager>
               <Story {...context} />
             </ModalManager>

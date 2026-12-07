@@ -1,0 +1,9 @@
+{
+  "componentKey": "RadioButtons",
+  "name": "RadioButtons",
+  "label": "Radio buttons",
+  "description": "Picklist (single selection)",
+  "type": "Field",
+  "subtype": "Picklist",
+  "properties": []
+}

@@ -2,6 +2,7 @@
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import TopLevelApp from '../src/samples/TopLevelApp';
+import 'antd/dist/reset.css';
 import './common.css';
 
 const outletElement = document.getElementById('outlet');

@@ -1,0 +1,47 @@
+{
+  "name": "@your-org/pega-gds-react-sdk",
+  "version": "26.1.0",
+  "description": "Shared Ant Design overrides for the Pega Constellation React SDK components.",
+  "license": "Apache-2.0",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./component-map": {
+      "types": "./lib/component-map.d.ts",
+      "default": "./lib/component-map.js"
+    },
+    "./lib/*": "./lib/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('lib',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json && node scripts/copy-assets.js",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@loadable/component": "^5.16.3"
+  },
+  "peerDependencies": {
+    "@pega/react-sdk-components": "~26.1.10",
+    "antd": "^6.7.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

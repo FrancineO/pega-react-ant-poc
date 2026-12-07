@@ -19,5 +19,6 @@
     //  where to look in @pega (to only get pcore-pconnect-typedefs)
     "typeRoots": ["node_modules/@types", "node_modules/@pega", "node_modules/@testing-library"],
     "types": ["jest", "jest-dom", "pcore-pconnect-typedefs"]
-  }
+  },
+  "exclude": ["node_modules", "dist", "packages/pega-gds-react-sdk/lib"]
 }

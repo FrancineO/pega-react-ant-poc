@@ -1,5 +1,7 @@
 // Statically load all "local" components that aren't yet in the npm package
 
+import sharedComponentMap from '@your-org/pega-gds-react-sdk/component-map';
+
 // import sdkMediaCoComponentMap from './src/samples/mediaco/sdk-mediaco-component-map';
 
 /* import end - DO NOT REMOVE */
@@ -8,6 +10,8 @@
 // found locally. If not found here, we'll look in the Pega-provided component map
 
 const localSdkComponentMap = {
+  // Shared Ant Design overrides; entries defined after the spread win over the shared ones
+  ...sharedComponentMap
   // ...sdkMediaCoComponentMap
   /* map end - DO NOT REMOVE */
 };

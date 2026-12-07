@@ -38,6 +38,7 @@ pnpm-debug.log*
 
 # Files generated during component compilation
 /lib
+packages/*/lib
 *.tsbuildinfo
 
 # test output directories (jest, playwright)

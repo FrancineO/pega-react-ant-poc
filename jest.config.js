@@ -1,7 +1,7 @@
 // eslint-disable-next-line strict
 module.exports = {
   testEnvironment: 'jsdom',
-  roots: ['<rootDir>/tests/unit/', '<rootDir>/tests'],
+  roots: ['<rootDir>/tests/unit/', '<rootDir>/tests', '<rootDir>/packages/pega-gds-react-sdk/src'],
   preset: 'ts-jest',
   transform: {
     '^.+\\.(t|j)sx?$': 'ts-jest'

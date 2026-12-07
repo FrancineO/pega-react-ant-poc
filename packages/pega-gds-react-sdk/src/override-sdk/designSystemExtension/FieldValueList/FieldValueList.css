@@ -1,0 +1,42 @@
+.field-value-list {
+  display: grid;
+  margin: 8px;
+}
+
+.field-value-list--inline {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: 32px;
+}
+
+.field-value-list--inline-compact {
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 8px;
+}
+
+.field-value-list--stacked {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+}
+
+.field-value-list--no-label {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.field-value-list__label,
+.field-value-list__value {
+  margin: 0;
+}
+
+.field-value-list__label {
+  font-weight: 400;
+}
+
+.field-value-list__html ul {
+  padding-inline-start: 30px;
+  list-style-type: disc;
+}
+
+.field-value-list__html ol {
+  padding-inline-start: 30px;
+  list-style-type: decimal;
+}
