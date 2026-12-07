@@ -3,7 +3,7 @@ name: Shared override library
 on:
   pull_request:
     paths:
-      - 'packages/pega-gds-react-sdk/**'
+      - 'packages/pega-react-sdk-overrides/**'
       - 'package.json'
       - 'package-lock.json'
   workflow_dispatch:

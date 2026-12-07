@@ -7,7 +7,7 @@ const CompressionPlugin = require('compression-webpack-plugin');
 
 // The shared package is already compiled to lib/ (and symlinked into node_modules by npm workspaces),
 // so ts-loader must skip it whether it is resolved via node_modules or via its real path.
-const sharedLibraryExclude = /node_modules|packages[\\/]pega-gds-react-sdk[\\/]lib/;
+const sharedLibraryExclude = /node_modules|packages[\\/]pega-react-sdk-overrides[\\/]lib/;
 
 /**
  * Computes the SHA-384 hash of bootstrap-shell.js and injects a build-time
@@ -224,7 +224,7 @@ module.exports = (env, argv) => {
             path.resolve(__dirname, 'node_modules/react-datepicker'),
             path.resolve(__dirname, 'node_modules/@pega/react-sdk-components/lib') /* needed to resolve CSS files in new SDK packaging */,
             path.resolve(__dirname, 'node_modules/antd/dist'),
-            path.resolve(__dirname, 'packages/pega-gds-react-sdk/lib') /* shared override package (workspace symlink resolves to this path) */
+            path.resolve(__dirname, 'packages/pega-react-sdk-overrides/lib') /* shared override package (workspace symlink resolves to this path) */
           ],
           use: ['style-loader', 'css-loader']
         },

@@ -1,8 +1,8 @@
-# Shared Ant Design Override Library – Packaging Strategy
+# Shared React SDK Override Library – Packaging Strategy
 
 ## 1. Goal
 
-One shareable place where the Pega Constellation React SDK components are overridden with Ant Design, reusable by every other React SDK project through a **versioned npm package**.
+One shareable place for reusable Pega Constellation React SDK component overrides, distributed through a **versioned npm package**. The initial set uses Ant Design, while the package name and structure are not tied to that design system.
 
 ## 2. Decision
 
@@ -13,17 +13,17 @@ One shareable place where the Pega Constellation React SDK components are overri
 | **Private npm package (chosen)** | Semver, changelog, pinned upgrades, works with any webpack consumer. |
 | DX Component Builder `publish`/`publishAll` | Publishes components into a Pega ruleset; not a substitute for an npm package. |
 
-The package is developed as an **npm workspace inside this repo** (`packages/pega-gds-react-sdk`) so it is built, tested and consumed by the host app in one checkout. It is self-contained (own `package.json`, `tsconfig.json`, README, CHANGELOG), so it can be moved to its own repository later with its history:
+The package is developed as an **npm workspace inside this repo** (`packages/pega-react-sdk-overrides`) so it is built, tested and consumed by the host app in one checkout. It is self-contained (own `package.json`, `tsconfig.json`, README, CHANGELOG), so it can be moved to its own repository later with its history:
 
 ```bash
-git subtree split --prefix=packages/pega-gds-react-sdk -b shared-library
+git subtree split --prefix=packages/pega-react-sdk-overrides -b shared-library
 ```
 
 ## 3. What is implemented here
 
 ```text
 react-dt-poc/                         # host / demo app + workspace root
-├─ packages/pega-gds-react-sdk/       # the shared package
+├─ packages/pega-react-sdk-overrides/ # the shared package
 │  ├─ src/
 │  │  ├─ override-sdk/{field,designSystemExtension}/   # TextInput, FieldValueList (+ stories, tests)
 │  │  ├─ component-map.ts             # direct React components for getSdkComponentMap's local map
@@ -42,15 +42,15 @@ Root scripts: `build:lib`, `test:lib`, `pack:lib`. `start-dev` and `start-dev-ht
 
 | Export | Purpose |
 | --- | --- |
-| `@your-org/pega-gds-react-sdk` | The override components |
-| `@your-org/pega-gds-react-sdk/component-map` | Direct React components to spread into `sdk-local-component-map.js` |
+| `@dt/pega-react-sdk-overrides` | The shared override components |
+| `@dt/pega-react-sdk-overrides/component-map` | Direct React components to spread into `sdk-local-component-map.js` |
 
 Output is ESM in `lib/` (extensionless relative imports, so it is meant for bundlers such as webpack, not direct Node `import`). CSS ships beside the component and is imported by it (`sideEffects` is set for `*.css`).
 
 ### Consumer integration
 
 ```js
-import sharedComponentMap from '@your-org/pega-gds-react-sdk/component-map';
+import sharedComponentMap from '@dt/pega-react-sdk-overrides/component-map';
 
 const localSdkComponentMap = {
   ...sharedComponentMap
@@ -58,7 +58,7 @@ const localSdkComponentMap = {
 };
 ```
 
-Consumer requirements: install `antd`, import `antd/dist/reset.css`, let the webpack CSS rule include `antd/dist` and the package's `lib`, and keep `ts-loader` off the compiled `lib`. Unmapped components fall back to the default Pega SDK implementation.
+For the current Ant Design overrides, consumers install `antd`, import `antd/dist/reset.css`, let the webpack CSS rule include `antd/dist` and the package's `lib`, and keep `ts-loader` off the compiled `lib`. Unmapped components fall back to the default Pega SDK implementation.
 
 The exported map values must be React components. `getSdkComponentMap(localSdkComponentMap)` passes local entries directly to `connect`; DX Component Builder `{ modules, scripts }` descriptors are not valid values in this consumer map. Importing the package map also registers overrides in the SDK's `LazyMap`, which PConnect checks before the local fallback.
 

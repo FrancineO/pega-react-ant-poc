@@ -20,5 +20,5 @@
     "typeRoots": ["node_modules/@types", "node_modules/@pega", "node_modules/@testing-library"],
     "types": ["jest", "jest-dom", "pcore-pconnect-typedefs"]
   },
-  "exclude": ["node_modules", "dist", "packages/pega-gds-react-sdk/lib"]
+  "exclude": ["node_modules", "dist", "packages/pega-react-sdk-overrides/lib"]
 }

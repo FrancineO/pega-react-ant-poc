@@ -1,7 +1,7 @@
 {
-  "name": "@your-org/pega-gds-react-sdk",
+  "name": "@dt/pega-react-sdk-overrides",
   "version": "26.1.0",
-  "description": "Shared Ant Design overrides for the Pega Constellation React SDK components.",
+  "description": "Reusable component overrides for the Pega Constellation React SDK.",
   "license": "Apache-2.0",
   "sideEffects": [
     "**/*.css"

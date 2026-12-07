@@ -1,8 +1,8 @@
 # Overriding all Pega Constellation fields with Ant Design
 
-How to port **every field component** of `@pega/react-sdk-components` (`~26.1.10`) into the shared package [`packages/pega-gds-react-sdk`](../packages/pega-gds-react-sdk). See [Shared Component Library Strategy](./Shared%20Component%20Library%20Strategy.md) for why the package exists.
+How to port **every field component** of `@pega/react-sdk-components` (`~26.1.10`) into the shared package [`packages/pega-react-sdk-overrides`](../packages/pega-react-sdk-overrides). See [Shared Component Library Strategy](./Shared%20Component%20Library%20Strategy.md) for why the package exists.
 
-`TextInput` (and `FieldValueList`, which every field uses for display modes) is already migrated and is the reference implementation: [TextInput.tsx](../packages/pega-gds-react-sdk/src/override-sdk/field/TextInput/TextInput.tsx).
+`TextInput` (and `FieldValueList`, which every field uses for display modes) is already migrated and is the reference implementation: [TextInput.tsx](../packages/pega-react-sdk-overrides/src/override-sdk/field/TextInput/TextInput.tsx).
 
 ## 1. Inventory and strategy per field
 
@@ -63,7 +63,7 @@ Release one package minor per wave (`26.1.0` → `26.2.0` …, or the rule decid
 Repeat for each field marked **Override**. `{Name}` is the exact map key from the table.
 
 1. **Read the SDK source** in `node_modules/@pega/react-sdk-components/lib/components/field/{Name}/{Name}.js` (typed props in `{Name}.d.ts`; TS source: `github.com/pegasystems/react-sdk-components/tree/master/packages/react-sdk-components/src/components/field/{Name}`). Note the props, state, `useEffect`s, `handleEvent` calls, display-mode branches and every helper it imports (`field-utils`, `formatters`, `date-format-utils`, `utils`, `data_page`, `instructions-utils`, `currency-utils`, …). Read each helper's implementation before mocking it; never invent a return shape.
-2. **Create the folder** `packages/pega-gds-react-sdk/src/override-sdk/field/{Name}/` with:
+2. **Create the folder** `packages/pega-react-sdk-overrides/src/override-sdk/field/{Name}/` with:
    ```text
    {Name}.tsx          # port of the SDK logic, Ant Design rendering
    index.tsx           # export { default } from './{Name}';
@@ -84,7 +84,7 @@ Repeat for each field marked **Override**. `{Name}` is the exact map key from th
    ```
 8. **Verify** (see 5), add the CHANGELOG line, bump the version when the wave is complete.
 
-> The repo-local skills in `react-sdk-dt-poc/.github/skills` (`override-field`, `override-component`, `a11y`) and `copilot-instructions.md` describe this same workflow for Copilot. Copy them into this repo (adjusting the target path to `packages/pega-gds-react-sdk/src/override-sdk/...`) to generate each field from a one-line prompt such as *"Override the Pega Dropdown field with Ant Design Select"*.
+> The repo-local skills in `react-sdk-dt-poc/.github/skills` (`override-field`, `override-component`, `a11y`) and `copilot-instructions.md` describe this same workflow for Copilot. Copy them into this repo (adjusting the target path to `packages/pega-react-sdk-overrides/src/override-sdk/...`) to generate each field from a one-line prompt such as *"Override the Pega Dropdown field with Ant Design Select"*.
 
 ## 4. Rules that apply to every field
 
@@ -133,7 +133,7 @@ Quick coverage check – fields in the SDK that are not yet in our map:
 
 ```bash
 for f in $(ls node_modules/@pega/react-sdk-components/lib/components/field | grep -v -E 'helpers|designSystemExtension|infra|template|widget|field'); do
-  grep -q "^  $f:" packages/pega-gds-react-sdk/src/component-map.ts || echo "not overridden: $f"
+  grep -q "^  $f:" packages/pega-react-sdk-overrides/src/component-map.ts || echo "not overridden: $f"
 done
 ```
 

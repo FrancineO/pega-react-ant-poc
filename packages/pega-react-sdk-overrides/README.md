@@ -1,8 +1,6 @@
-# @your-org/pega-gds-react-sdk
+# @dt/pega-react-sdk-overrides
 
-Shared Ant Design overrides for the Pega Constellation React SDK components. One place to maintain the overrides, one versioned package to consume them from any React SDK project.
-
-> `@your-org` is a placeholder scope. Rename it in `package.json` (and in the consumer imports) once the registry is decided.
+Reusable component overrides for the Pega Constellation React SDK. The initial set uses Ant Design; the package provides a shared, versioned place to maintain and consume overrides.
 
 ## Contents
 
@@ -17,13 +15,13 @@ Shared Ant Design overrides for the Pega Constellation React SDK components. One
 1. Install the package and its peers:
 
    ```bash
-   npm install @your-org/pega-gds-react-sdk antd
+   npm install @dt/pega-react-sdk-overrides antd
    ```
 
 2. Spread the shared map into `sdk-local-component-map.js` (put app-specific entries **after** the spread so they win):
 
    ```js
-   import sharedComponentMap from '@your-org/pega-gds-react-sdk/component-map';
+   import sharedComponentMap from '@dt/pega-react-sdk-overrides/component-map';
 
    const localSdkComponentMap = {
      ...sharedComponentMap
@@ -40,7 +38,7 @@ Shared Ant Design overrides for the Pega Constellation React SDK components. One
 4. Webpack: let the CSS rule process the package and `antd` stylesheets, and keep `ts-loader` away from the compiled output:
 
    ```js
-   { test: /\.css$/, include: [/* ... */, path.resolve(__dirname, 'node_modules/antd/dist'), path.resolve(__dirname, 'node_modules/@your-org/pega-gds-react-sdk/lib')], use: ['style-loader', 'css-loader'] }
+   { test: /\.css$/, include: [/* ... */, path.resolve(__dirname, 'node_modules/antd/dist'), path.resolve(__dirname, 'node_modules/@dt/pega-react-sdk-overrides/lib')], use: ['style-loader', 'css-loader'] }
    ```
 
 Components that are not in the map keep using the default Pega SDK implementation.
@@ -59,7 +57,7 @@ Run from the repo root:
 
 | Command             | What it does                                                         |
 | ------------------- | -------------------------------------------------------------------- |
-| `npm run build:lib` | Compile to `packages/pega-gds-react-sdk/lib` (ESM, `.d.ts`, CSS copied) |
+| `npm run build:lib` | Compile to `packages/pega-react-sdk-overrides/lib` (ESM, `.d.ts`, CSS copied) |
 | `npm run test:lib`  | Unit tests of the package                                            |
 | `npm run pack:lib`  | Produce the publishable tarball in `__DO_NOT_COMMIT/`                |
 | `npm run storybookSDK` | Storybook including the package stories                           |
