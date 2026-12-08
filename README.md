@@ -1,6 +1,31 @@
 <p align="center"><img width=60% src="docs/media/ReactSDK-Logo.png">
 
-# React SDK - Release Announcement - v26.1.10
+# Pega React SDK with Ant Design overrides
+
+This repository is a Pega Constellation React SDK (v26.1.10) application workspace that includes **[`pega-react-ant-sdk`](./packages/pega-react-ant-sdk)**, a reusable npm package of Ant Design component overrides. Any SDK project can install the package and register its component map instead of copying override code.
+
+| I want to... | Go to |
+| --- | --- |
+| Use the overrides in another SDK project | [Repository Overview and Usage](./docs/Repository%20Overview%20and%20Usage.md#use-in-another-sdk-project) |
+| See which components are overridden | [Package README](./packages/pega-react-ant-sdk/README.md) |
+| Add or change an override | [Adding an override](./docs/Repository%20Overview%20and%20Usage.md#adding-an-override) and [Overriding All Constellation Fields](./docs/Overriding%20All%20Constellation%20Fields.md) |
+| Publish a new version | [Releasing a new version](./docs/Repository%20Overview%20and%20Usage.md#releasing-a-new-version) |
+| Understand why it is a shared package | [Shared Component Library Strategy](./docs/Shared%20Component%20Library%20Strategy.md) |
+
+Quick start in this repository:
+
+```bash
+npm install
+npm run start-dev      # host app on http://localhost:3502
+npm run storybookSDK   # Storybook on http://localhost:6040
+npm run test:lib -- --runInBand
+```
+
+Do not run `npm run build:lib` or `npm run publish` while `start-dev` is running; the build deletes `packages/pega-react-ant-sdk/lib`, which the host app imports.
+
+---
+
+# About the upstream React SDK
 
 **SDK-R v26.1.10** is **only compatible with Pega Infinity '26** and is related to the [**release/26.1.10**](https://github.com/pegasystems/react-sdk/tree/release/26.1.10) branch of the React SDK repository.
 <br>
