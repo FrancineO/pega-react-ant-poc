@@ -4,7 +4,7 @@ import path from 'path';
 const config = {
   stories: process.env.STORYBOOK_CONSTELLATION
     ? ['../src/components/custom-constellation/**/*.stories.@(js|jsx|ts|tsx)']
-    : ['../src/components/custom-sdk/**/*.stories.@(js|jsx|ts|tsx)', '../packages/pega-react-sdk-overrides/src/**/*.stories.@(js|jsx|ts|tsx)'],
+    : ['../src/components/custom-sdk/**/*.stories.@(js|jsx|ts|tsx)', '../packages/pega-react-ant-sdk/src/**/*.stories.@(js|jsx|ts|tsx)'],
 
   typescript: {
     reactDocgen: 'react-docgen-typescript'

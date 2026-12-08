@@ -1,0 +1,9 @@
+{
+  "componentKey": "Email",
+  "name": "Email",
+  "label": "Email",
+  "description": "Text (email)",
+  "type": "Field",
+  "subtype": "Text-Email",
+  "properties": []
+}

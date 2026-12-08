@@ -1,8 +1,8 @@
 # Overriding all Pega Constellation fields with Ant Design
 
-How to port **every field component** of `@pega/react-sdk-components` (`~26.1.10`) into the shared package [`packages/pega-react-sdk-overrides`](../packages/pega-react-sdk-overrides). See [Shared Component Library Strategy](./Shared%20Component%20Library%20Strategy.md) for why the package exists.
+How to port **every field component** of `@pega/react-sdk-components` (`~26.1.10`) into the shared package [`packages/pega-react-ant-sdk`](../packages/pega-react-ant-sdk). See [Shared Component Library Strategy](./Shared%20Component%20Library%20Strategy.md) for why the package exists.
 
-`TextInput` (and `FieldValueList`, which every field uses for display modes) is already migrated and is the reference implementation: [TextInput.tsx](../packages/pega-react-sdk-overrides/src/override-sdk/field/TextInput/TextInput.tsx).
+`TextInput` (and `FieldValueList`, which every field uses for display modes) is already migrated and is the reference implementation: [TextInput.tsx](../packages/pega-react-ant-sdk/src/override-sdk/field/TextInput/TextInput.tsx).
 
 ## 1. Inventory and strategy per field
 
@@ -15,11 +15,11 @@ The SDK has 28 folders under `lib/components/field`. All are registered under th
 | Field (map key) | Upstream `type \| subtype` | Renders today with | Ant Design target | Strategy |
 | --- | --- | --- | --- | --- |
 | `TextInput` | Field \| Text | MUI `TextField` | `Input` | **Done** |
-| `TextArea` | Field \| Text-Paragraph | MUI `TextField` multiline | `Input.TextArea` | Override |
-| `Email` | Field \| Text-Email | MUI `TextField` + `MailOutline` | `Input` + `MailOutlined` prefix (`@ant-design/icons`) | Override |
-| `URL` | Field \| Text-URL | MUI `TextField` | `Input` | Override |
+| `TextArea` | Field \| Text-Paragraph | MUI `TextField` multiline | `Input.TextArea` | **Done** |
+| `Email` | Field \| Text-Email | MUI `TextField` + `MailOutline` | `Input` + `MailOutlined` prefix (`@ant-design/icons`) | **Done** |
+| `URL` | Field \| Text-URL | MUI `TextField` | `Input` | **Done** |
 | `Phone` | Field \| DATA_CAPTURE | `mui-tel-input` | No native antd tel input | **Decide** (see 6) |
-| `Integer` | Field \| Integer | MUI `TextField` (number) | `InputNumber` (`precision={0}`) | Override |
+| `Integer` | Field \| Integer | MUI `TextField` (number) | `InputNumber` (`precision={0}`) | **Done** |
 | `Decimal` | Field \| Decimal | MUI `TextField` + `react-number-format` | `InputNumber` | Override |
 | `Currency` | Field \| Decimal-Currency | MUI `TextField` + `react-number-format` + `currency-utils` | `InputNumber` with `formatter`/`parser` | Override |
 | `Percentage` | Field \| Decimal-Percentage | MUI `TextField` + `react-number-format` | `InputNumber` with `%` formatter | Override |
@@ -32,7 +32,7 @@ The SDK has 28 folders under `lib/components/field`. All are registered under th
 | `AutoComplete` | Field \| Picklist | MUI `Autocomplete` | `AutoComplete` or `Select showSearch` | Override |
 | `Multiselect` | none (internal, no `config-ext.json`) | MUI `Autocomplete` | `Select mode="multiple"` | Override |
 | `SelectableCard` | none (internal) | MUI `Card` + `Radio`/`Checkbox` | `Card` + `Radio`/`Checkbox` | Override |
-| `TextContent` | Field \| DATA_CAPTURE | MUI `Typography` | `Typography` | Override |
+| `TextContent` | Field \| DATA_CAPTURE | MUI `Typography` | `Typography` | **Done** |
 | `SemanticLink` | Field \| ACTION | MUI `Link` | `Typography.Link` | Override |
 | `CancelAlert` | none (internal) | MUI `Snackbar`/`Button` | `Alert` / `message` / `notification` | Override |
 | `Group` | `Group` | MUI `Grid2`; `FieldGroup` via map | `Row`/`Col` or `Collapse` | Override (small) |
@@ -63,7 +63,7 @@ Release one package minor per wave (`26.1.0` → `26.2.0` …, or the rule decid
 Repeat for each field marked **Override**. `{Name}` is the exact map key from the table.
 
 1. **Read the SDK source** in `node_modules/@pega/react-sdk-components/lib/components/field/{Name}/{Name}.js` (typed props in `{Name}.d.ts`; TS source: `github.com/pegasystems/react-sdk-components/tree/master/packages/react-sdk-components/src/components/field/{Name}`). Note the props, state, `useEffect`s, `handleEvent` calls, display-mode branches and every helper it imports (`field-utils`, `formatters`, `date-format-utils`, `utils`, `data_page`, `instructions-utils`, `currency-utils`, …). Read each helper's implementation before mocking it; never invent a return shape.
-2. **Create the folder** `packages/pega-react-sdk-overrides/src/override-sdk/field/{Name}/` with:
+2. **Create the folder** `packages/pega-react-ant-sdk/src/override-sdk/field/{Name}/` with:
    ```text
    {Name}.tsx          # port of the SDK logic, Ant Design rendering
    index.tsx           # export { default } from './{Name}';
@@ -84,7 +84,7 @@ Repeat for each field marked **Override**. `{Name}` is the exact map key from th
    ```
 8. **Verify** (see 5), add the CHANGELOG line, bump the version when the wave is complete.
 
-> The repo-local skills in `react-sdk-dt-poc/.github/skills` (`override-field`, `override-component`, `a11y`) and `copilot-instructions.md` describe this same workflow for Copilot. Copy them into this repo (adjusting the target path to `packages/pega-react-sdk-overrides/src/override-sdk/...`) to generate each field from a one-line prompt such as *"Override the Pega Dropdown field with Ant Design Select"*.
+> The repo-local skills in `react-sdk-dt-poc/.github/skills` (`override-field`, `override-component`, `a11y`) and `copilot-instructions.md` describe this same workflow for Copilot. Copy them into this repo (adjusting the target path to `packages/pega-react-ant-sdk/src/override-sdk/...`) to generate each field from a one-line prompt such as *"Override the Pega Dropdown field with Ant Design Select"*.
 
 ## 4. Rules that apply to every field
 
@@ -121,7 +121,7 @@ Keep this table up to date in the PR that adds each field.
 | Wave | Field | Status |
 | --- | --- | --- |
 | 0 | `TextInput`, `FieldValueList` | Done |
-| 1 | `TextArea`, `Email`, `URL`, `Integer`, `TextContent`, `SemanticLink` | To do |
+| 1 | `TextArea`, `Email`, `URL`, `Integer`, `TextContent` | Done; `SemanticLink` remains |
 | 2 | `Decimal`, `Currency`, `Percentage` | To do |
 | 3 | `Dropdown`, `Checkbox`, `SelectableCard`, `AutoComplete`, `Multiselect` | To do |
 | 4 | `Date`, `DateTime`, `Time` | To do |
@@ -133,7 +133,7 @@ Quick coverage check – fields in the SDK that are not yet in our map:
 
 ```bash
 for f in $(ls node_modules/@pega/react-sdk-components/lib/components/field | grep -v -E 'helpers|designSystemExtension|infra|template|widget|field'); do
-  grep -q "^  $f:" packages/pega-react-sdk-overrides/src/component-map.ts || echo "not overridden: $f"
+  grep -q "^  $f:" packages/pega-react-ant-sdk/src/component-map.ts || echo "not overridden: $f"
 done
 ```
 

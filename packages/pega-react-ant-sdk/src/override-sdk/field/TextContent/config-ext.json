@@ -1,0 +1,9 @@
+{
+  "componentKey": "TextContent",
+  "name": "TextContent",
+  "label": "Text content",
+  "description": "Static text content",
+  "type": "Field",
+  "subtype": "DATA_CAPTURE",
+  "properties": []
+}

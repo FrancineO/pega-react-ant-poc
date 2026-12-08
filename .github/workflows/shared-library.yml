@@ -3,7 +3,7 @@ name: Shared override library
 on:
   pull_request:
     paths:
-      - 'packages/pega-react-sdk-overrides/**'
+      - 'packages/pega-react-ant-sdk/**'
       - 'package.json'
       - 'package-lock.json'
   workflow_dispatch:

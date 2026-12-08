@@ -1,6 +1,6 @@
 // Statically load all "local" components that aren't yet in the npm package
 
-import sharedComponentMap from '@dt/pega-react-sdk-overrides/component-map';
+import sharedComponentMap from 'pega-react-ant-sdk/component-map';
 
 // import sdkMediaCoComponentMap from './src/samples/mediaco/sdk-mediaco-component-map';
 

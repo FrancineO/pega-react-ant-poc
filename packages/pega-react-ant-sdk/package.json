@@ -1,7 +1,7 @@
 {
-  "name": "@dt/pega-react-sdk-overrides",
-  "version": "26.1.0",
-  "description": "Reusable component overrides for the Pega Constellation React SDK.",
+  "name": "pega-react-ant-sdk",
+  "version": "26.1.2",
+  "description": "Reusable component overrides for the Pega Constellation React SDK with Ant Design.",
   "license": "Apache-2.0",
   "sideEffects": [
     "**/*.css"
@@ -26,9 +26,6 @@
     "README.md",
     "CHANGELOG.md"
   ],
-  "publishConfig": {
-    "access": "restricted"
-  },
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('lib',{recursive:true,force:true})\"",
     "build": "npm run clean && tsc -p tsconfig.json && node scripts/copy-assets.js",
@@ -36,11 +33,12 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@loadable/component": "^5.16.3"
+    "@ant-design/icons": "^6.3.4",
+    "@loadable/component": "^5.16.3",
+    "antd": "^6.7.0"
   },
   "peerDependencies": {
     "@pega/react-sdk-components": "~26.1.10",
-    "antd": "^6.7.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   }

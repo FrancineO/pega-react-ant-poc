@@ -10,20 +10,20 @@ One shareable place for reusable Pega Constellation React SDK component override
 | --- | --- |
 | Copy/paste overrides per project | Drift, no upgrade path. Rejected. |
 | Git submodule / git dependency | No semver or release notes, awkward CI. Fallback only. |
-| **Private npm package (chosen)** | Semver, changelog, pinned upgrades, works with any webpack consumer. |
+| **Public npm package (chosen)** | Semver, changelog, pinned upgrades, works with any webpack consumer. |
 | DX Component Builder `publish`/`publishAll` | Publishes components into a Pega ruleset; not a substitute for an npm package. |
 
-The package is developed as an **npm workspace inside this repo** (`packages/pega-react-sdk-overrides`) so it is built, tested and consumed by the host app in one checkout. It is self-contained (own `package.json`, `tsconfig.json`, README, CHANGELOG), so it can be moved to its own repository later with its history:
+The package is developed as an **npm workspace inside this repo** (`packages/pega-react-ant-sdk`) so it is built, tested and consumed by the host app in one checkout. It is self-contained (own `package.json`, `tsconfig.json`, README, CHANGELOG), so it can be moved to its own repository later with its history:
 
 ```bash
-git subtree split --prefix=packages/pega-react-sdk-overrides -b shared-library
+git subtree split --prefix=packages/pega-react-ant-sdk -b shared-library
 ```
 
 ## 3. What is implemented here
 
 ```text
 react-dt-poc/                         # host / demo app + workspace root
-├─ packages/pega-react-sdk-overrides/ # the shared package
+├─ packages/pega-react-ant-sdk/ # the shared package
 │  ├─ src/
 │  │  ├─ override-sdk/{field,designSystemExtension}/   # TextInput, FieldValueList (+ stories, tests)
 │  │  ├─ component-map.ts             # direct React components for getSdkComponentMap's local map
@@ -42,15 +42,15 @@ Root scripts: `build:lib`, `test:lib`, `pack:lib`. `start-dev` and `start-dev-ht
 
 | Export | Purpose |
 | --- | --- |
-| `@dt/pega-react-sdk-overrides` | The shared override components |
-| `@dt/pega-react-sdk-overrides/component-map` | Direct React components to spread into `sdk-local-component-map.js` |
+| `pega-react-ant-sdk` | The shared override components |
+| `pega-react-ant-sdk/component-map` | Direct React components to spread into `sdk-local-component-map.js` |
 
 Output is ESM in `lib/` (extensionless relative imports, so it is meant for bundlers such as webpack, not direct Node `import`). CSS ships beside the component and is imported by it (`sideEffects` is set for `*.css`).
 
 ### Consumer integration
 
 ```js
-import sharedComponentMap from '@dt/pega-react-sdk-overrides/component-map';
+import sharedComponentMap from 'pega-react-ant-sdk/component-map';
 
 const localSdkComponentMap = {
   ...sharedComponentMap
@@ -58,7 +58,9 @@ const localSdkComponentMap = {
 };
 ```
 
-For the current Ant Design overrides, consumers install `antd`, import `antd/dist/reset.css`, let the webpack CSS rule include `antd/dist` and the package's `lib`, and keep `ts-loader` off the compiled `lib`. Unmapped components fall back to the default Pega SDK implementation.
+For the current Ant Design overrides, installing the package also installs `antd`. Consumers still import `antd/dist/reset.css`, let the webpack CSS rule include `antd/dist` and the package's `lib`, and keep `ts-loader` off the compiled `lib`. Unmapped components fall back to the default Pega SDK implementation.
+
+For the repository summary and downstream setup, see [Repository Overview and Usage](./Repository%20Overview%20and%20Usage.md).
 
 The exported map values must be React components. `getSdkComponentMap(localSdkComponentMap)` passes local entries directly to `connect`; DX Component Builder `{ modules, scripts }` descriptors are not valid values in this consumer map. PConnect resolves overrides from the initialized local component map.
 
@@ -66,7 +68,8 @@ The exported map values must be React components. `getSdkComponentMap(localSdkCo
 
 | Dependency | Type | Reason |
 | --- | --- | --- |
-| `react`, `react-dom`, `antd` | peer | Single instance in the host |
+| `react`, `react-dom` | peer | Single React instance in the host |
+| `antd` | dependency | Installed automatically with the overrides |
 | `@pega/react-sdk-components` (`~26.1.10`) | peer | Overrides import `lib/...` internals that change between SDK releases |
 | `@loadable/component` | dependency | Needed by the exported map |
 | Storybook, jest, eslint, types | root devDependencies | Tooling shared by the workspace |
@@ -75,12 +78,12 @@ The exported map values must be React components. `getSdkComponentMap(localSdkCo
 
 - Semver; the package major.minor follows the supported SDK line (package `26.1.x` ↔ SDK `~26.1.10`). Keep the compatibility matrix in the package README.
 - Record the upstream `@pega/react-sdk-components` version each override was ported from.
-- Bump `version` + `CHANGELOG.md` per change (changesets/semantic-release can automate this later).
+- `npm run publish` prompts for patch, minor, or major before testing and publishing.
 
 ## 5. Roadmap
 
-1. **Decide** (blocking publish): final package name/scope, private registry (GitHub Packages, Azure Artifacts, Artifactory), supported SDK/Infinity versions, owner of releases.
-2. **Publish**: registry token as a CI secret, publish on tag/merge, verify `npm i` in an empty project (peer warnings, types, CSS).
+1. **Decide**: supported SDK/Infinity versions and owner of releases.
+2. **Publish**: run `npm run publish` from the repo root, choose the semver increment, and publish the complete package publicly to npm. Then verify `npm i` in an empty project (peer warnings, types, CSS).
 3. **Second consumer**: install the pinned version in another project, follow the README only, fix friction in the library.
 4. **Migrate the rest** incrementally (field → designSystemExtension → template → widget → infra); the field plan (all 28 SDK fields, waves, decisions) is in [Overriding All Constellation Fields](./Overriding%20All%20Constellation%20Fields.md). The other overrides prototyped in `react-sdk-dt-poc` (AlertBanner, Banner, FieldGroup, widgets, …) still need porting and registering in `component-map.ts`.
 5. **Extract** to a dedicated repo (`git subtree split`) if consumers live outside this repo; the host app then installs from the registry instead of the workspace link.
@@ -91,7 +94,7 @@ The exported map values must be React components. `getSdkComponentMap(localSdkCo
 | Risk | Mitigation |
 | --- | --- |
 | Overrides depend on SDK `lib/...` internals | Tilde peer range, test per SDK version, track upstream version |
-| Duplicate React/antd instances | Peer dependencies; dedupe guidance |
+| Duplicate React/antd instances | React peer dependency; keep Ant Design version compatible and let npm dedupe | 
 | CSS not loaded in consumer | Documented webpack rule; `sideEffects` for CSS |
 | Non-webpack consumers | Output is bundler-oriented ESM; validate other bundlers before supporting them |
 | Consumer-specific needs diverge | Local entries after the spread; avoid forks |
@@ -99,7 +102,6 @@ The exported map values must be React components. `getSdkComponentMap(localSdkCo
 
 ## 7. Open questions
 
-- Which private registry and final scope/name?
 - Which Pega SDK / Infinity versions at launch?
 - Are all consumers webpack-based?
 - Do Constellation (Cosmos) versions of custom components ship in this package or a separate one?
