@@ -58,7 +58,7 @@ const localSdkComponentMap = {
 };
 ```
 
-For the current Ant Design overrides, installing the package also installs `antd`. Consumers still import `antd/dist/reset.css`, let the webpack CSS rule include `antd/dist` and the package's `lib`, and keep `ts-loader` off the compiled `lib`. Unmapped components fall back to the default Pega SDK implementation.
+For the current Ant Design overrides, installing the package also installs `antd`. Consumers do not install or import Ant Design; they only let the webpack CSS rule include the package's `lib` (for its one stylesheet) and keep `ts-loader` off the compiled `lib`. Unmapped components fall back to the default Pega SDK implementation.
 
 For the repository summary and downstream setup, see [Repository Overview and Usage](./Repository%20Overview%20and%20Usage.md).
 

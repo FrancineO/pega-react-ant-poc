@@ -1,6 +1,6 @@
 {
   "name": "pega-react-ant-sdk",
-  "version": "26.1.2",
+  "version": "26.1.4",
   "description": "Reusable component overrides for the Pega Constellation React SDK with Ant Design.",
   "license": "Apache-2.0",
   "sideEffects": [

@@ -39,13 +39,13 @@ Reusable component overrides for the Pega Constellation React SDK. The initial s
 
    The package exports React components directly because `getSdkComponentMap` treats local map values as components. PConnect resolves them from the initialized local component map. Do not wrap these values in DX Component Builder `{ modules, scripts }` descriptors.
 
-3. Load the Ant Design reset once in the app entry: `import 'antd/dist/reset.css';`
-
-4. Webpack: let the CSS rule process the package and `antd` stylesheets, and keep `ts-loader` away from the compiled output:
+3. Webpack: let the CSS rule process the package's stylesheet, and keep `ts-loader` away from the compiled output:
 
    ```js
-   { test: /\.css$/, include: [/* ... */, path.resolve(__dirname, 'node_modules/antd/dist'), path.resolve(__dirname, 'node_modules/pega-react-ant-sdk/lib')], use: ['style-loader', 'css-loader'] }
+   { test: /\.css$/, include: [/* ... */, path.resolve(__dirname, 'node_modules/pega-react-ant-sdk/lib')], use: ['style-loader', 'css-loader'] }
    ```
+
+   Ant Design is installed with the package and its styles are injected at runtime, so you do not install it or import any Ant Design CSS yourself.
 
 Components that are not in the map keep using the default Pega SDK implementation.
 

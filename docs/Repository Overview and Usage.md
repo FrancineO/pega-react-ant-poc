@@ -41,7 +41,7 @@ Any Pega React SDK project can consume `pega-react-ant-sdk` as a library; no com
 
 1. Install the package (step 1).
 2. Spread its component map into `sdk-local-component-map.js` (step 2).
-3. Import the Ant Design reset CSS and allow webpack to load CSS from the package (step 3).
+3. Allow webpack to load the CSS shipped in the package (step 3). You do not install or configure Ant Design yourself; it comes with the package.
 4. Build and open a view that uses a registered component (step 4).
 
 To change a shared component, edit it in this repository, publish a new version (see [Releasing a new version](#releasing-a-new-version)), and bump the dependency in the consuming project. Components that only one project needs can be added in that project's local map after the spread; they take precedence over the shared ones.
@@ -92,23 +92,16 @@ export default localSdkComponentMap;
 
 The SDK resolves these local map entries as React components. Components not registered in this map continue using the default SDK implementation.
 
-### 3. Include Ant Design styles
+### 3. Include the package stylesheet
 
-Import Ant Design's reset stylesheet once in the consuming app entry point:
+You do not install Ant Design: `antd` and `@ant-design/icons` are dependencies of `pega-react-ant-sdk`, so `npm install pega-react-ant-sdk` brings them in. Ant Design injects its component styles at runtime, so the consuming app does not import any Ant Design stylesheet.
 
-```js
-import 'antd/dist/reset.css';
-```
-
-The consuming webpack CSS rule must process styles in both Ant Design and the compiled override package. If the CSS rule excludes all of `node_modules`, add these paths to its `include` list or add a targeted rule:
+The package does ship one stylesheet (`FieldValueList.css`, inside its `lib` folder). The consuming webpack CSS rule must process it. If the CSS rule excludes all of `node_modules`, add this path to its `include` list or add a targeted rule:
 
 ```js
 {
   test: /\.css$/,
-  include: [
-    path.resolve(__dirname, 'node_modules/antd/dist'),
-    path.resolve(__dirname, 'node_modules/pega-react-ant-sdk/lib')
-  ],
+  include: [path.resolve(__dirname, 'node_modules/pega-react-ant-sdk/lib')],
   use: ['style-loader', 'css-loader']
 }
 ```
@@ -120,21 +113,15 @@ Keep the compiled package output out of `ts-loader`; the package provides compil
 | Area | Change needed? |
 | --- | --- |
 | `sdk-local-component-map.js` | Yes: spread the shared map (step 2) |
-| App entry point | Yes: `import 'antd/dist/reset.css'` once |
-| Webpack CSS rule | Yes, unless it already processes all CSS under `node_modules`: add `node_modules/antd/dist` and `node_modules/pega-react-ant-sdk/lib` |
+| Application code and entry point | No |
+| Webpack CSS rule | Yes, unless it already processes all CSS under `node_modules`: add `node_modules/pega-react-ant-sdk/lib` |
 | Webpack `ts-loader` rules | No for a registry install; exclude the real path for linked installs |
 | CSS loaders | Only if missing: `style-loader` and `css-loader` |
 | `antd` and `@ant-design/icons` | No: installed with the package. Run `npm ls antd` to confirm there is a single copy |
 | `react`, `react-dom`, `@pega/react-sdk-components` | No new install, but their versions must match the compatibility table |
 | Babel, TypeScript config, aliases | No |
 
-Ant Design component styles are injected at runtime, so no additional Ant Design stylesheet or theme setup is needed beyond the reset. The only package stylesheet is the `FieldValueList` CSS inside `lib`, which is why the CSS rule must include that path.
-
-If the consumer project does not already have CSS loaders, install them as dev dependencies:
-
-```bash
-npm install --save-dev style-loader css-loader
-```
+Ant Design's optional `antd/dist/reset.css` is not needed. It applies global element styles to the whole app, so only import it deliberately.
 
 ### 4. Verify the consumer integration
 
